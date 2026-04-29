@@ -4,15 +4,15 @@
 
 **Question 1:** What is printed by line 9?
 
-`3` is printed. `var` is function-scoped so `i` is still accessible after the loop ends. The loop ran 3 times so `i` is 3.
+`values added:  20` is printed. Since `add` is `true`, the if block runs. `result` gets set to `10 + 10 = 20`, and line 9 logs it.
 
 **Question 2:** What is printed by line 13?
 
-The last discounted price from the final iteration is printed. Since `var` is function-scoped, the variable survives outside the loop and holds its last value.
+`final result:  20` is printed. Because `var` is function-scoped, `result` is still accessible outside the if block and still holds the value 20.
 
 **Question 3:** Why should you not use `var`?
 
-Because `var` is function-scoped instead of block-scoped. That means a variable declared inside an `if` or `for` block leaks out into the whole function, which can cause accidental overwrites and hard-to-find bugs. `let` and `const` keep variables where they belong.
+Because `var` is function-scoped rather than block-scoped. A variable declared with `var` inside an `if` or `for` block leaks out into the whole function, which can cause accidental overwrites and hard-to-track bugs. `let` and `const` keep variables scoped to the block they belong to, which is much safer.
 
 ---
 
@@ -20,11 +20,11 @@ Because `var` is function-scoped instead of block-scoped. That means a variable 
 
 **Question 4:** What is printed by line 9?
 
-A `ReferenceError` — `i is not defined`. `let` is block-scoped to the for loop, so `i` doesn't exist outside of it.
+`values added:  20` is printed. Line 9 is still inside the if block where `let result` was declared, so it's accessible there. The output is the same as the `var` version.
 
 **Question 5:** What is printed by line 13?
 
-Also a `ReferenceError`. Same reason — any `let` variable declared inside the loop body only lives inside that block.
+A `ReferenceError` is thrown — `result is not defined`. Since `let` is block-scoped, `result` only exists inside the if block. Line 13 is outside that block, so JavaScript can't find it.
 
 ---
 
@@ -32,8 +32,8 @@ Also a `ReferenceError`. Same reason — any `let` variable declared inside the 
 
 **Question 6:** What is printed by line 9?
 
-A `TypeError` is thrown and line 9 is never reached. The loop uses `const i = 0`, but `i++` tries to reassign it on the second iteration, which isn't allowed.
+Line 9 is never reached. The line `result = num1 + num2` tries to reassign `const result`, which throws a `TypeError: Assignment to constant variable`. Execution stops right there.
 
 **Question 7:** What is printed by line 13?
 
-Nothing — the `TypeError` from `i++` crashes the function before it ever gets to line 13.
+Also never reached. The `TypeError` from trying to reassign `const result` crashes the function before it gets anywhere close to line 13.

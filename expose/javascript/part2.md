@@ -38,11 +38,11 @@ ReferenceError: `discountedPrice is not defined`. Same reason as it was declared
 
 **Question 7:** What will happen at line 14 and why?
 
-ReferenceError: `finalPrice is not defined`. Also declared with `let` inside the loop, so it's gone after the block ends.
+`150` is printed. `finalPrice` is declared with `let` at the top of the function (line 4), not inside the loop, so it's still accessible here. After the last iteration, `Math.round(300 * 0.5 * 100) / 100 = 150`.
 
 **Question 8:** What will the function return?
 
-It never gets to return anything because line 12 throws a ReferenceError and crashes first.
+`[50, 100, 150]`. All the `console.log` lines are commented out in this version, so there are no errors. The function runs through all three prices, discounts each by 50%, and returns the result array.
 
 ---
 
@@ -50,15 +50,15 @@ It never gets to return anything because line 12 throws a ReferenceError and cra
 
 **Question 9:** What will happen at line 11 and why?
 
-TypeError: `Assignment to constant variable`. The loop declares `const i = 0` but then tries `i++` on the second iteration, which tries to reassign a constant.
+A `ReferenceError` — `i is not defined`. The loop uses `for (let i = 0; ...)`, so `i` is block-scoped to the for loop. Once the loop ends, `i` no longer exists.
 
 **Question 10:** What will happen at line 12 and why?
 
-It is Never reached. The TypeError from `i++` stops execution inside the loop.
+`3` is printed. `length` is declared as `const length = prices.length` at the function level, not inside the loop, so it's perfectly accessible here. The input array has 3 elements.
 
 **Question 11:** What will the function return?
 
-Nothing happens. It crashes with a TypeError before it can return.
+`[50, 100, 150]`. The function works fine. `const discounted` and `const length` are at function scope, and `const discountedPrice` inside the loop is a fresh constant on each iteration. Calling `push()` on a `const` array is allowed — you're mutating the array, not reassigning the variable.
 
 ---
 
