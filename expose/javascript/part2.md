@@ -176,7 +176,4 @@ The result is `[2, 4, 6]`. The function loops over each element and passes it to
 2
 ```
 
-`1` and `4` print immediately since they run synchronously. The two `setTimeout` callbacks are pushed to the event queue and run after all synchronous code finishes. The 0ms one (`3`) fires first, then the 2000ms one (`2`) fires last.
-- `console.log(4)` runs synchronously next, printing `4`.
-- After all synchronous code finishes, the event loop picks up `console.log(3)` (0ms delay, queued first among the remaining), printing `3`.
-- Finally, `console.log(2)` fires after ~2000ms, printing `2`.
+`console.log(1)` runs synchronously first, printing `1`. Both `setTimeout` calls are registered but their callbacks get pushed to the event queue. `console.log(4)` runs synchronously next, printing `4`. Once all the synchronous code finishes, the event loop picks up the 0ms callback and prints `3`. Finally, after 1000ms, the other callback fires and prints `2`.
